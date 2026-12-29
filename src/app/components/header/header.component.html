@@ -2,7 +2,7 @@
   <div class="content">
     <div class="container-left">
       <div class="logo-container">
-        <a href="#" (click)="gotoHeader()">
+        <a href="/">
           <div class="logo green">H</div>
           <div class="logo">a</div>
           <div class="logo">n</div>
@@ -14,13 +14,13 @@
     </div>
     <div class="container-right">
       <div class="nav">
-        <a href="#about">{{
+        <a href="/#experience">{{
           translateService.getTranslation("header.nav1")
         }}</a>
-        <a href="#skills">{{
+        <a href="/#skills">{{
           translateService.getTranslation("header.nav2")
         }}</a>
-        <a href="#portfolios">
+        <a href="/#projects">
           {{ translateService.getTranslation("header.nav3") }}</a
         >
         <div id="en" class="language" (click)="changeLanguage('en')">EN</div>
@@ -32,16 +32,16 @@
         </label>
         <aside class="sidebar" id="sidebar">
           <nav>
-            <a href="#about" (click)="closeNav()">
+            <a href="/#experience" (click)="closeNav()">
               {{ translateService.getTranslation("header.nav1") }}</a
             >
-            <a href="#skills" (click)="closeNav()">
+            <a href="/#skills" (click)="closeNav()">
               {{ translateService.getTranslation("header.nav2") }}
             </a>
-            <a href="#portfolios" (click)="closeNav()">
+            <a href="/#projects" (click)="closeNav()">
               {{ translateService.getTranslation("header.nav3") }}</a
             >
-            <a href="#contact" (click)="closeNav()">
+            <a href="/#contact" (click)="closeNav()">
               {{ translateService.getTranslation("header.nav4") }}</a
             >
             <div

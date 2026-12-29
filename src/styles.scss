@@ -254,3 +254,15 @@ h4 {
     font-size: 12px;
   }
 }
+
+/* The redesigned public portfolio uses its own scoped theme. */
+body:has(.portfolio-site) {
+  background: #f8f8f5;
+  overflow: visible;
+}
+html:has(.portfolio-site) {
+  scroll-padding-top: 6px;
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto !important; }
+}
