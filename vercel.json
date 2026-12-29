@@ -1,0 +1,10 @@
+{
+  "framework": "angular",
+  "installCommand": "npm ci",
+  "buildCommand": "npm run build",
+  "outputDirectory": "dist/portfolio-hanbit/browser",
+  "rewrites": [
+    { "source": "/impressum", "destination": "/index.html" },
+    { "source": "/policy", "destination": "/index.html" }
+  ]
+}
