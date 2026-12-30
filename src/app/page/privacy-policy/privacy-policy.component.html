@@ -1,7 +1,10 @@
-<app-header> </app-header>
+<app-header></app-header>
 <div class="container">
   <div class="content">
-    <div id="column" class="column"></div>
+    <div class="column">
+      <p [hidden]="translateService.currentLanguage !== 'ko'" lang="ko">개인정보처리방침은 독일어 원문으로 제공됩니다. 아래 내용을 확인해 주세요.</p>
+      <div id="column" [attr.lang]="translateService.currentLanguage === 'en' ? 'en' : 'de'" [innerHTML]="policy"></div>
+    </div>
   </div>
 </div>
-<app-footer></app-footer>
+<app-impressum-footer></app-impressum-footer>

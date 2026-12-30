@@ -116,3 +116,9 @@ p{color:var(--muted);font-size:15px}
 @media(max-width:1000px){.hero{padding-block:76px 62px}.hero-bottom{gap:26px}.hero-actions{justify-content:flex-start}.story-layout{gap:44px}}
 @media(max-width:720px){.hero{padding-block:54px}.hero h1{font-size:clamp(44px,11vw,72px);margin-top:18px}.hero-bottom{grid-template-columns:1fr;gap:22px;margin-top:22px}.hero-meta{margin-top:25px}.story-layout{grid-template-columns:1fr;gap:28px}.story-heading{position:static}.story-path{margin-left:7px;padding-left:24px}.story-step .story-dot{left:-30px}.story-step{padding-bottom:32px}.case-narrative,.project{grid-template-columns:1fr}.project:nth-child(even) .project-visual{order:0}.project-visual,.lootine-visual{min-height:205px;height:220px}.project-body{padding:22px}.project-visual img{max-height:100%}}
 @media(prefers-reduced-motion:no-preference){.story-entered{animation:story-reveal .6s cubic-bezier(.2,.7,.2,1) both}@keyframes story-reveal{from{opacity:.55;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}}
+.professional-project{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:24px 0 29px;margin-bottom:25px;border-block:1px solid var(--line)}
+.professional-project h3{margin:8px 0}.professional-project p:not(.eyebrow){max-width:720px}.professional-project .button{flex-shrink:0}#dawayo-case{scroll-margin-top:100px}
+:host-context(html[lang="ko"]) {font-family:"Noto Sans KR","Malgun Gothic","Apple SD Gothic Neo","Noto Sans CJK KR",sans-serif}
+:host-context(html[lang="ko"]) :is(h1,h2,h3,h4){font-family:inherit;letter-spacing:-.045em;font-weight:700;word-break:keep-all}
+:host-context(html[lang="ko"]) .hero h1{font-size:clamp(42px,6.6vw,104px);line-height:1.18}
+@media(max-width:720px){.professional-project{align-items:flex-start;flex-direction:column;gap:15px}}

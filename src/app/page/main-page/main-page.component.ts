@@ -1,14 +1,14 @@
 import { CommonModule } from '@angular/common';
 import { AfterViewInit, Component, ElementRef, HostListener, NgZone, OnDestroy, OnInit } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { TranslateService } from '../../service/translate.service';
+import { Language, TranslateService } from '../../service/translate.service';
 
-type Language = 'de' | 'en';
 type Project = { name: string; type: string; period: string; description: string; details: string; tech: string[]; image?: string; imageAlt?: string; demo?: string; repo?: string; progress?: boolean };
 
 const content = {
   de: {
-    experience: 'Erfahrung', projects: 'Projekte', skills: 'Kenntnisse', contact: 'Kontakt', menu: 'Menü',
+    experience: 'Erfahrung', projects: 'Projekte', skills: 'Kenntnisse', contact: 'Kontakt', menu: 'Menü', navigation: 'Hauptnavigation', languageLabel: 'Sprache', languageTitle: 'Sprachen',
+    professionalTitle: 'Berufliches Projekt', professionalName: 'DAWAYO – ERP, E-Commerce & Mobile', professionalDescription: 'Odoo-Entwicklung, Shopify-Integration, Prozessautomatisierung und Weiterentwicklung einer Android-Anwendung im Unternehmensumfeld.', professionalLink: 'Praxisprojekt ansehen',
     location: 'Köln, Deutschland', role: 'Softwareentwickler',
     heading: 'Vom Code zur', headingAccent: 'echten Lösung.',
     intro: 'Ich bin Hanbit Chang. Vom Informatikstudium bis zur Entwicklung betrieblicher Software hat mich eine Frage begleitet: Wie kann Technologie komplexe Abläufe einfacher machen?',
@@ -28,9 +28,9 @@ const content = {
     workItems: [
       {title: 'ERP-Entwicklung', text: 'Python-basierte Odoo-Module für Warenwirtschaft, Bestandsmanagement und haltbarkeitsabhängige Rabatte.'},
       {title: 'Schnittstellen & Automatisierung', text: 'REST- und GraphQL-Integrationen, Analyse von Dateninkonsistenzen und Automatisierung wiederkehrender Abläufe.'},
-      {title: 'Web & Mobile', text: 'Shopify-Themes mit Liquid und JavaScript; Weiterentwicklung einer Android-Anwendung mit Vite und Capacitor, inklusive Builds und Funktionstests.'}
+      {title: 'Web & Mobile', text: 'Shopify-Themes mit Liquid und JavaScript; Weiterentwicklung einer Android-Anwendung mit Vite und Capacitor, inklusive Builds und Funktionstests. Arbeit mit Git, Docker und Odoo.sh-Staging-Umgebungen.'}
     ],
-    selected: 'Ausgewählte Projekte', projectIntro: 'Vom reaktiven Frontend bis zur vollständigen Webanwendung.',
+    selected: 'Ausgewählte Projekte', projectIntro: 'Berufliche Softwareentwicklung und eigene Anwendungen.',
     inProgress: 'In Entwicklung', details: 'Technische Details', demo: 'Live-Demo', code: 'GitHub',
     projectsData: [
       {name: 'Lootine', type: 'Eigenes Softwareprodukt', period: 'Seit 12/2026', description: 'Eine Selfcare-Anwendung für persönliche Routinen und Produktinformationen.', details: 'Entwicklung der Anwendung mit React, Next.js und Strapi sowie Erprobung KI-gestützter Integrationen. Das Projekt ist noch in Entwicklung.', tech: ['React','Next.js','Strapi','REST'], progress: true},
@@ -49,7 +49,8 @@ const content = {
     email:'E-Mail schreiben', imprint:'Impressum', privacy:'Datenschutz', back:'Nach oben', skip:'Zum Inhalt springen'
   },
   en: {
-    experience: 'Experience', projects: 'Projects', skills: 'Skills', contact: 'Contact', menu: 'Menu',
+    experience: 'Experience', projects: 'Projects', skills: 'Skills', contact: 'Contact', menu: 'Menu', navigation: 'Main navigation', languageLabel: 'Language', languageTitle: 'Languages',
+    professionalTitle: 'Professional project', professionalName: 'DAWAYO – ERP, e-commerce & mobile', professionalDescription: 'Odoo development, Shopify integration, process automation and Android application development in a business environment.', professionalLink: 'Explore the case study',
     location: 'Cologne, Germany', role: 'Software Developer',
     heading: 'From code to', headingAccent: 'real solutions.',
     intro: 'I’m Hanbit Chang. From studying computer science to developing business software, one question has guided me: how can technology make complex processes simpler?',
@@ -69,9 +70,9 @@ const content = {
     workItems: [
       {title: 'ERP development', text: 'Python-based Odoo modules for inventory management, stock and expiry-related discounts.'},
       {title: 'APIs & automation', text: 'REST and GraphQL integrations, data inconsistency analysis and automation of recurring workflows.'},
-      {title: 'Web & mobile', text: 'Shopify themes with Liquid and JavaScript; Android application development with Vite and Capacitor, including builds and functional tests.'}
+      {title: 'Web & mobile', text: 'Shopify themes with Liquid and JavaScript; Android application development with Vite and Capacitor, including builds and functional tests. Working with Git, Docker and Odoo.sh staging environments.'}
     ],
-    selected: 'Selected projects', projectIntro: 'From reactive frontends to full-stack web applications.',
+    selected: 'Selected projects', projectIntro: 'Professional software development and personal applications.',
     inProgress: 'In development', details: 'Technical details', demo: 'Live demo', code: 'GitHub',
     projectsData: [
       {name:'Lootine', type:'Personal software product', period:'Since 12/2026', description:'A self-care application for personal routines and product information.', details:'Developing the application with React, Next.js and Strapi, while exploring AI-powered integrations. The project is still in development.', tech:['React','Next.js','Strapi','REST'], progress:true},
@@ -88,6 +89,50 @@ const content = {
     languages:'Korean (native) · German and English (very good proficiency)',
     contactHeading:'Let’s start a conversation.', contactText:'I welcome conversations about my work, projects and technical topics.',
     email:'Send an email', imprint:'Legal notice', privacy:'Privacy policy', back:'Back to top', skip:'Skip to content'
+  },
+  ko: {
+    experience: '실무 경험', projects: '프로젝트', skills: '기술 역량', contact: '연락처', menu: '메뉴', navigation: '주요 메뉴', languageLabel: '언어', languageTitle: '언어 능력',
+    professionalTitle: '실무 프로젝트', professionalName: 'DAWAYO – ERP, 이커머스 및 모바일', professionalDescription: '기업 환경에서 Odoo 개발, Shopify 연동, 업무 자동화 및 Android 앱 개선을 진행합니다.', professionalLink: '실무 프로젝트 보기',
+    location: '독일 쾰른', role: '소프트웨어 개발자',
+    heading: '코드에서', headingAccent: '실질적인 해결책으로.',
+    intro: '안녕하세요, 개발자 장한빛입니다. 컴퓨터공학을 공부하고 기업용 소프트웨어를 개발하며 한 가지 질문을 고민해 왔습니다. 기술로 복잡한 업무를 어떻게 더 간단하게 만들 수 있을까요?',
+    journey: '개발자로 걸어온 길', journeyIntro: '이론에서 실무 소프트웨어 개발까지.', journeyLink: '나의 이야기 보기',
+    milestones: [
+      {period:'2016 – 2023',title:'컴퓨터공학의 기초를 다지다',text:'RWTH 아헨 공과대학교에서 시스템 엔지니어링과 소프트웨어 검증을 공부했습니다. ITA 학생 연구 보조원으로 C와 Arduino를 활용한 섬유 터치패드 프로토타입 개발에 참여했습니다.'},
+      {period:'2024',title:'아이디어를 웹 애플리케이션으로',text:'Developer Akademie에서 JavaScript, Angular, TypeScript를 활용하여 칸반 보드부터 실시간 메신저까지 인터랙티브 웹 애플리케이션을 개발했습니다.'},
+      {period:'2024 – 2026',title:'복잡한 업무를 간단하게',text:'대한민국 군 복무 중 Excel 매크로를 개발하여 반복적인 행정 업무를 자동화했습니다.'},
+      {period:'2026년 11월 – 현재',title:'기업 현장에서의 소프트웨어 개발',text:'현재 DAWAYO에서 API 연동, 업무 자동화 및 소프트웨어 개발을 통해 ERP, 이커머스, 모바일 앱을 연결하고 있습니다.'}
+    ],
+    caseProblem:'해결해야 할 문제',caseProblemText:'ERP와 온라인 쇼핑몰 간 상품, 재고, 가격 데이터를 일관되게 유지해야 하며 반복적인 수작업은 업무 효율을 낮춥니다.',
+    caseApproach:'해결 접근 방식',caseGoal:'개발 목표',caseGoalText:'시스템 연동을 통한 안정적인 데이터 동기화와 수작업 감소.',
+    projectButton:'프로젝트 보기',contactButton:'연락하기',education:'RWTH 아헨 컴퓨터공학 학사 (B.Sc.)',
+    focus:'풀스택 · 시스템 연동 · 자동화',
+    workTitle:'실무 경험',current:'2026년 11월 – 현재',company:'Popeye GmbH (DAWAYO)',job:'온라인팀 – 소프트웨어 개발 및 이커머스',
+    workIntro:'실제 기업 운영 환경에서 ERP, 온라인 쇼핑몰 및 모바일 애플리케이션을 개발하고 개선합니다.',
+    caseTitle:'ERP 및 이커머스 시스템 연동',caseDescription:'Odoo와 Shopify 간 상품, 재고, 가격 데이터를 동기화하고 반복적인 업무 프로세스를 자동화합니다.',
+    caseLabel:'시스템 구조 개요',sync:'데이터 동기화',automation:'자동화',data:'상품 · 재고 · 가격',
+    workItems:[
+      {title:'ERP 개발',text:'Python 기반 Odoo 모듈을 개발하여 상품 및 재고 관리, 가격 프로세스와 유통기한별 할인 기능을 개선합니다.'},
+      {title:'API 연동 및 자동화',text:'REST·GraphQL 연동, 데이터 불일치 분석 및 반복적인 업무 자동화를 진행합니다.'},
+      {title:'웹 및 모바일',text:'Liquid와 JavaScript 기반 Shopify 테마 개발, Vite와 Capacitor를 활용한 Android 앱 개선 및 기능 테스트를 진행합니다. Git, Docker, Odoo.sh 스테이징 환경을 사용합니다.'}
+    ],
+    selected:'주요 프로젝트',projectIntro:'기업 실무 개발과 개인 애플리케이션.',
+    inProgress:'개발 중',details:'기술 상세',demo:'라이브 데모',code:'GitHub',
+    projectsData:[
+      {name:'Lootine',type:'개인 소프트웨어 제품',period:'2026년 12월 – 현재',description:'개인 루틴과 제품 정보를 관리하는 자기관리 애플리케이션.',details:'React, Next.js, Strapi 기반으로 개발하며 AI 활용 연동을 실험하고 있습니다. 현재 개발 중인 프로젝트입니다.',tech:['React','Next.js','Strapi','REST'],progress:true},
+      {name:'DABubble',type:'실시간 커뮤니케이션',period:'2024',description:'채널, 다이렉트 메시지 및 반응형 데이터 흐름을 지원하는 협업 메시징 애플리케이션.',details:'Firebase와 RxJS로 메시지 및 애플리케이션 데이터를 동기화하고 Angular로 반응형 SPA를 구현했습니다.',tech:['Angular','TypeScript','RxJS','Firebase'],image:'dabubbleproject.png',imageAlt:'DABubble 메신저 프로젝트 화면',demo:'https://dabubble.onrender.com',repo:'https://github.com/hanbit10/dabubble'},
+      {name:'Everycent',type:'풀스택 마켓플레이스',period:'2021 – 2022',description:'상품 게시글과 제품·미디어 데이터를 관리하는 웹 애플리케이션.',details:'Node.js, Express, MongoDB 기반 CRUD 기능과 REST API를 Angular 프론트엔드와 연동했습니다.',tech:['Angular','Node.js','Express','MongoDB'],image:'everycent.png',imageAlt:'Everycent 디자인 및 인터페이스',demo:'https://everycent.onrender.com/',repo:'https://github.com/hanbit10/fleemarket'},
+      {name:'JOIN',type:'업무 관리',period:'2024',description:'작업, 상태 및 협업 흐름을 관리하는 칸반 보드.',details:'드래그 앤 드롭 기능과 Firebase를 활용한 데이터 저장 기능을 구현했습니다.',tech:['JavaScript','HTML','SCSS','Firebase'],image:'join.png',imageAlt:'JOIN 칸반 보드',demo:'https://join-187.developerakademie.net/login.html',repo:'https://github.com/hanbit10/Join'}
+    ] as Project[],
+    skillGroups:[
+      {name:'프론트엔드 및 웹',items:['Angular','React','Next.js','TypeScript','JavaScript','RxJS','HTML / CSS','Liquid']},
+      {name:'백엔드 및 시스템 연동',items:['Python','Node.js','Express','REST APIs','GraphQL','Strapi','Firebase','MongoDB']},
+      {name:'기업 시스템 및 개발 도구',items:['Odoo ERP','Shopify','Capacitor','Android Studio','Git','Docker','Postman','Figma']}
+    ],
+    educationTitle:'학력',academy:'Developer Akademie · 프론트엔드 개발 교육 (2024)',thesis:'전공 분야: 시스템 엔지니어링 및 소프트웨어 검증',
+    languages:'한국어 (모국어) · 독일어 및 영어 (상급)',
+    contactHeading:'함께 이야기 나눠요.',contactText:'개발 경험, 프로젝트 또는 기술적인 주제에 관해 언제든지 연락해 주세요.',
+    email:'이메일 보내기',imprint:'법적 고지',privacy:'개인정보처리방침',back:'맨 위로',skip:'본문으로 이동'
   }
 };
 
@@ -206,14 +251,14 @@ export class MainPageComponent implements OnInit, AfterViewInit, OnDestroy {
   }
 
   ngOnInit(): void {
-    this.setLanguage(localStorage.getItem('language') === 'en' ? 'en' : 'de');
+    this.setLanguage(this.translations.getLanguage());
   }
   get t() { return content[this.language]; }
   setLanguage(language: Language): void {
     this.language = language;
     this.translations.setLanguage(language);
-    this.translations.saveCurrentLanguage();
-    document.documentElement.lang = language;
+    this.clearLight();
+    this.updateProgress();
     document.title = 'Hanbit Chang – ' + this.t.role;
   }
   @HostListener('document:keydown.escape')

@@ -180,6 +180,15 @@ const texts = {
       quelle: ['Quelle:', 'https://www.e-recht24.de/impressum-generator.html'],
     },
   },
+  ko: {
+    header: {nav1: '실무 경험', nav2: '기술 역량', nav3: '프로젝트', nav4: '연락처'},
+    footer: {imprint: '법적 고지'},
+    imprint: {
+      title: '법적 고지 (Impressum)',
+      contact: ['연락처', '전화: 015774128843'],
+      quelle: ['출처:', 'https://www.e-recht24.de/impressum-generator.html'],
+    },
+  },
 };
 
 export { texts };

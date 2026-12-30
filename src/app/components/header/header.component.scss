@@ -226,3 +226,5 @@
     right: 2vw;
   }
 }
+.language{border:0;font:inherit;width:42px;padding:0}
+.language[aria-pressed="true"]{background-color:$neon-purple}

@@ -25,14 +25,6 @@ export class HeaderComponent implements OnInit {
       }
     });
 
-    const en = document.getElementById('en');
-    const de = document.getElementById('de');
-    en?.addEventListener('click', (e) => {
-      this.myData.emit('en');
-    });
-    de?.addEventListener('click', (e) => {
-      this.myData.emit('de');
-    });
   }
 
   gotoHeader(): void {
@@ -51,5 +43,6 @@ export class HeaderComponent implements OnInit {
 
   changeLanguage(language: string) {
     this.translateService.setLanguage(language);
+    this.myData.emit(language);
   }
 }

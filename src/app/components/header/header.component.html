@@ -23,8 +23,9 @@
         <a href="/#projects">
           {{ translateService.getTranslation("header.nav3") }}</a
         >
-        <div id="en" class="language" (click)="changeLanguage('en')">EN</div>
-        <div id="de" class="language" (click)="changeLanguage('de')">DE</div>
+        <button type="button" class="language" [attr.aria-pressed]="translateService.currentLanguage === 'de'" (click)="changeLanguage('de')" lang="de">DE</button>
+        <button type="button" class="language" [attr.aria-pressed]="translateService.currentLanguage === 'en'" (click)="changeLanguage('en')" lang="en">EN</button>
+        <button type="button" class="language" [attr.aria-pressed]="translateService.currentLanguage === 'ko'" (click)="changeLanguage('ko')" lang="ko">KO</button>
       </div>
       <div class="burger-nav">
         <label class="hamburger-menu">
@@ -44,20 +45,9 @@
             <a href="/#contact" (click)="closeNav()">
               {{ translateService.getTranslation("header.nav4") }}</a
             >
-            <div
-              class="language"
-              (click)="closeNav()"
-              (click)="changeLanguage('en')"
-            >
-              EN
-            </div>
-            <div
-              class="language"
-              (click)="closeNav()"
-              (click)="changeLanguage('de')"
-            >
-              DE
-            </div>
+            <button type="button" class="language" [attr.aria-pressed]="translateService.currentLanguage === 'de'" (click)="changeLanguage('de'); closeNav()" lang="de">DE</button>
+            <button type="button" class="language" [attr.aria-pressed]="translateService.currentLanguage === 'en'" (click)="changeLanguage('en'); closeNav()" lang="en">EN</button>
+            <button type="button" class="language" [attr.aria-pressed]="translateService.currentLanguage === 'ko'" (click)="changeLanguage('ko'); closeNav()" lang="ko">KO</button>
           </nav>
         </aside>
       </div>

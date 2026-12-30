@@ -1,52 +1,36 @@
-import { Injectable, OnInit } from '@angular/core';
+import { Injectable } from '@angular/core';
 import { texts } from '../constants/text';
-@Injectable({
-  providedIn: 'root',
-})
+
+export type Language = 'de' | 'en' | 'ko';
+
+@Injectable({providedIn: 'root'})
 export class TranslateService {
-  public currentLanguage: string = 'en';
-  public loadedLanguage: string = this.loadCurrentLanguage();
+  public currentLanguage: Language = this.loadCurrentLanguage();
+  public loadedLanguage: Language = this.currentLanguage;
   private translations: any = texts;
+
   constructor() {
-    this.currentLanguage = this.loadedLanguage;
-    document.addEventListener('click', (e) => {
-      if (this.loadedLanguage != this.currentLanguage) {
-        this.saveCurrentLanguage();
-      }
-    });
+    document.documentElement.lang = this.currentLanguage;
   }
 
   getTranslation(key: string): string {
-    const keys = key.split('.');
-    let translation = this.translations[this.currentLanguage];
-    for (const k of keys) {
-      if (translation[k]) {
-        translation = translation[k];
-      } else {
-        return key;
-      }
-    }
-    return translation;
+    const lookup = (language: Language) => key.split('.').reduce((value, part) => value?.[part], this.translations[language]);
+    return lookup(this.currentLanguage) ?? lookup('de') ?? key;
   }
 
-  setLanguage(language: string) {
-    this.currentLanguage = language;
+  setLanguage(language: string): void {
+    this.currentLanguage = this.normalize(language);
+    document.documentElement.lang = this.currentLanguage;
+    this.saveCurrentLanguage();
   }
 
-  getLanguage(): string {
-    return this.currentLanguage;
-  }
-
-  saveCurrentLanguage() {
+  getLanguage(): Language { return this.currentLanguage; }
+  saveCurrentLanguage(): void {
     localStorage.setItem('language', this.currentLanguage);
+    this.loadedLanguage = this.currentLanguage;
   }
-
-  loadCurrentLanguage(): string {
-    let language = localStorage.getItem('language');
-    if (language) {
-      return language;
-    } else {
-      return 'en';
-    }
+  loadCurrentLanguage(): Language { return this.normalize(localStorage.getItem('language')); }
+  private normalize(language: string | null): Language {
+    return language === 'en' || language === 'ko' ? language : 'de';
   }
 }
