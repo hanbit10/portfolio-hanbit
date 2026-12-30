@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { Component, HostListener, OnInit } from '@angular/core';
+import { AfterViewInit, Component, ElementRef, HostListener, NgZone, OnDestroy, OnInit } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { OrbitalSceneComponent } from '../../components/orbital-scene/orbital-scene.component';
 import { TranslateService } from '../../service/translate.service';
@@ -93,14 +93,85 @@ const content = {
   templateUrl: './main-page.component.html',
   styleUrl: './main-page.component.scss'
 })
-export class MainPageComponent implements OnInit {
+export class MainPageComponent implements OnInit, AfterViewInit, OnDestroy {
   language: Language = 'de';
   menuOpen = false;
   readonly email = 'mailto:chanbit10@gmail.com';
   readonly github = 'https://github.com/hanbit10';
   readonly linkedin = 'https://www.linkedin.com/in/hanbit-chang/';
 
-  constructor(private translations: TranslateService) {}
+  private pointer: {x: number; y: number} | null = null;
+  private lightFrame = 0;
+  private lit = new Set<HTMLElement>();
+  private lightMedia?: MediaQueryList;
+
+  constructor(private translations: TranslateService, private host: ElementRef<HTMLElement>, private zone: NgZone) {}
+
+  ngAfterViewInit(): void {
+    this.lightMedia = window.matchMedia('(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference)');
+    this.zone.runOutsideAngular(() => {
+      this.host.nativeElement.addEventListener('pointermove', this.moveLight, {passive: true});
+      this.host.nativeElement.addEventListener('pointerleave', this.clearLight);
+      window.addEventListener('scroll', this.scheduleLight, {passive: true});
+      this.lightMedia?.addEventListener('change', this.clearLight);
+    });
+  }
+
+  private moveLight = (event: PointerEvent): void => {
+    if (!this.lightMedia?.matches || event.pointerType !== 'mouse') return;
+    this.pointer = {x: event.clientX, y: event.clientY};
+    this.scheduleLight();
+  };
+
+  private scheduleLight = (): void => {
+    if (!this.pointer || this.lightFrame) return;
+    this.lightFrame = requestAnimationFrame(() => {
+      this.lightFrame = 0;
+      if (!this.pointer || !this.lightMedia?.matches) return;
+      const {x, y} = this.pointer;
+      const next = new Set<HTMLElement>();
+      const targets = this.host.nativeElement.querySelectorAll<HTMLElement>(
+        '.hero-title-main,.hero-title-accent,h2,h3,h4,.hero-description,.work-grid p,.timeline p,.project-body p,.education p,.contact-inner p,.navigation a,.wordmark-name'
+      );
+      // Read all geometry before writing styles to avoid repeated layout recalculation.
+      const nearby = Array.from(targets).map(el => {
+        const rect = el.getBoundingClientRect();
+        const distance = Math.hypot(Math.max(rect.left-x,0,x-rect.right), Math.max(rect.top-y,0,y-rect.bottom));
+        return {el, rect, distance};
+      }).filter(({rect,distance}) => rect.width > 0 && rect.height > 0 && distance < 180);
+      for (const {el,rect,distance} of nearby) {
+        next.add(el);
+        if (!this.lit.has(el)) el.style.setProperty('--light-base', getComputedStyle(el).color);
+        el.style.setProperty('--light-x', (x-rect.left)+'px');
+        el.style.setProperty('--light-y', (y-rect.top)+'px');
+        el.style.setProperty('--light-strength', String(Math.max(0, .38*(1-distance/180))));
+        el.classList.add('cursor-lit');
+      }
+      for (const el of this.lit) if (!next.has(el)) this.resetLight(el);
+      this.lit = next;
+    });
+  };
+
+  private resetLight(el: HTMLElement): void {
+    el.classList.remove('cursor-lit');
+    for (const name of ['--light-base','--light-x','--light-y','--light-strength']) el.style.removeProperty(name);
+  }
+
+  private clearLight = (): void => {
+    this.pointer = null;
+    if (this.lightFrame) cancelAnimationFrame(this.lightFrame);
+    this.lightFrame = 0;
+    for (const el of this.lit) this.resetLight(el);
+    this.lit.clear();
+  };
+
+  ngOnDestroy(): void {
+    this.clearLight();
+    this.host.nativeElement.removeEventListener('pointermove', this.moveLight);
+    this.host.nativeElement.removeEventListener('pointerleave', this.clearLight);
+    window.removeEventListener('scroll', this.scheduleLight);
+    this.lightMedia?.removeEventListener('change', this.clearLight);
+  }
 
   ngOnInit(): void {
     this.setLanguage(localStorage.getItem('language') === 'en' ? 'en' : 'de');

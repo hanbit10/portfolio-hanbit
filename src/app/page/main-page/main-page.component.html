@@ -23,7 +23,7 @@
     <section class="shell hero" aria-labelledby="hero-heading">
       <div class="hero-copy">
         <p class="eyebrow"><span class="location-dot"></span>{{ t.location }} <span class="eyebrow-separator">/</span> {{ t.role }}</p>
-        <h1 id="hero-heading">{{ t.heading }} <span>{{ t.headingAccent }}</span></h1>
+        <h1 id="hero-heading"><span class="hero-title-main">{{ t.heading }}</span> <span class="hero-title-accent">{{ t.headingAccent }}</span></h1>
         <p class="hero-description">{{ t.intro }}</p>
         <div class="hero-actions">
           <a class="button primary" href="#projects">{{ t.projectButton }} <span class="arrow down-right" aria-hidden="true"></span></a>
@@ -34,10 +34,6 @@
       <div class="hero-visual">
         <div class="visual-grid" aria-hidden="true"></div>
         <app-orbital-scene [language]="language"></app-orbital-scene>
-        <figure class="portrait">
-          <div class="portrait-bg"><img src="assets/img/profile/hanbit-chang.png" alt="Hanbit Chang" width="667" height="1000" fetchpriority="high"></div>
-          <figcaption><span>Hanbit Chang</span><span>{{ t.role }}</span></figcaption>
-        </figure>
       </div>
     </section>
 
