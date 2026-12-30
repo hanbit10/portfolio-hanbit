@@ -14,7 +14,7 @@
           <button type="button" [attr.aria-pressed]="language === 'de'" [class.active]="language === 'de'" (click)="setLanguage('de')">DE</button>
           <button type="button" [attr.aria-pressed]="language === 'en'" [class.active]="language === 'en'" (click)="setLanguage('en')">EN</button>
         </div>
-        <button type="button" class="menu-button" [attr.aria-expanded]="menuOpen" (click)="menuOpen = !menuOpen">{{ menuOpen ? '×' : '☰' }}<span class="sr-only">{{ t.menu }}</span></button>
+        <button type="button" class="menu-button" [attr.aria-expanded]="menuOpen" (click)="menuOpen = !menuOpen"><span class="menu-icon" [class.close]="menuOpen" aria-hidden="true"></span><span class="sr-only">{{ t.menu }}</span></button>
       </div>
     </div>
   </header>
@@ -23,18 +23,22 @@
     <section class="shell hero" aria-labelledby="hero-heading">
       <div class="hero-copy">
         <p class="eyebrow"><span class="location-dot"></span>{{ t.location }} <span class="eyebrow-separator">/</span> {{ t.role }}</p>
-        <h1 id="hero-heading">{{ t.heading }}</h1>
+        <h1 id="hero-heading">{{ t.heading }} <span>{{ t.headingAccent }}</span></h1>
         <p class="hero-description">{{ t.intro }}</p>
         <div class="hero-actions">
-          <a class="button primary" href="#projects">{{ t.projectButton }} <span aria-hidden="true">↘</span></a>
-          <a class="button secondary" href="#contact">{{ t.contactButton }} <span aria-hidden="true">↗</span></a>
+          <a class="button primary" href="#projects">{{ t.projectButton }} <span class="arrow down-right" aria-hidden="true"></span></a>
+          <a class="button secondary" href="#contact">{{ t.contactButton }} <span class="arrow" aria-hidden="true"></span></a>
         </div>
         <div class="hero-meta"><span>{{ t.education }}</span><span>{{ t.focus }}</span></div>
       </div>
-      <figure class="portrait">
-        <div class="portrait-bg"><img src="assets/img/profile/hanbit-chang.png" alt="Hanbit Chang" width="667" height="1000" fetchpriority="high"></div>
-        <figcaption><span>Hanbit Chang</span><span>{{ t.role }}</span></figcaption>
-      </figure>
+      <div class="hero-visual">
+        <div class="visual-grid" aria-hidden="true"></div>
+        <app-orbital-scene [language]="language"></app-orbital-scene>
+        <figure class="portrait">
+          <div class="portrait-bg"><img src="assets/img/profile/hanbit-chang.png" alt="Hanbit Chang" width="667" height="1000" fetchpriority="high"></div>
+          <figcaption><span>Hanbit Chang</span><span>{{ t.role }}</span></figcaption>
+        </figure>
+      </div>
     </section>
 
     <section class="section shell" id="experience">
@@ -49,11 +53,11 @@
           <span class="arch-label">{{ t.caseLabel }}</span>
           <div class="flow">
             <div class="node"><span class="node-mark odoo">O</span><strong>Odoo ERP</strong></div>
-            <div class="flow-link"><span>{{ t.sync }}</span><b aria-hidden="true">⇄</b></div>
+            <div class="flow-link"><span>{{ t.sync }}</span><b class="sync-arrow" aria-hidden="true"></b></div>
             <div class="node"><span class="node-mark shopify">S</span><strong>Shopify</strong></div>
           </div>
           <div class="flow-data">{{ t.data }}</div>
-          <div class="flow-down" aria-hidden="true">↓</div>
+          <div class="flow-down" aria-hidden="true"></div>
           <div class="automation-node"><span class="terminal-mark" aria-hidden="true"> &gt;_ </span> <strong>Python</strong> <span>{{ t.automation }}</span></div>
         </div>
       </article>
@@ -67,7 +71,7 @@
 
     <section class="projects-section" id="projects">
       <div class="shell section">
-        <div class="section-head"><div><h2>{{ t.selected }}</h2><p>{{ t.projectIntro }}</p></div><a class="text-link" [href]="github" target="_blank" rel="noopener noreferrer">GitHub ↗</a></div>
+        <div class="section-head"><div><h2>{{ t.selected }}</h2><p>{{ t.projectIntro }}</p></div><a class="text-link" [href]="github" target="_blank" rel="noopener noreferrer">GitHub <span class="arrow" aria-hidden="true"></span></a></div>
         <div class="project-grid">
           <article class="project" *ngFor="let project of t.projectsData" [class.featured]="project.progress">
             <div class="project-visual" *ngIf="project.image; else lootineVisual">
@@ -83,8 +87,8 @@
               <div class="tags"><span *ngFor="let tech of project.tech">{{ tech }}</span></div>
               <details><summary>{{ t.details }}</summary><p>{{ project.details }}</p></details>
               <div class="project-links" *ngIf="project.demo || project.repo">
-                <a *ngIf="project.demo" class="text-link" [href]="project.demo" target="_blank" rel="noopener noreferrer">{{ t.demo }} ↗</a>
-                <a *ngIf="project.repo" class="text-link" [href]="project.repo" target="_blank" rel="noopener noreferrer">{{ t.code }} ↗</a>
+                <a *ngIf="project.demo" class="text-link" [href]="project.demo" target="_blank" rel="noopener noreferrer">{{ t.demo }} <span class="arrow" aria-hidden="true"></span></a>
+                <a *ngIf="project.repo" class="text-link" [href]="project.repo" target="_blank" rel="noopener noreferrer">{{ t.code }} <span class="arrow" aria-hidden="true"></span></a>
               </div>
             </div>
           </article>
@@ -106,10 +110,10 @@
     <section class="contact-section" id="contact">
       <div class="shell contact-inner">
         <div><p class="eyebrow">{{ t.contact }}</p><h2>{{ t.contactHeading }}</h2><p>{{ t.contactText }}</p></div>
-        <div class="contact-links"><a class="button light" [href]="email">{{ t.email }} <span aria-hidden="true">↗</span></a><a [href]="linkedin" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a><a [href]="github" target="_blank" rel="noopener noreferrer">GitHub ↗</a></div>
+        <div class="contact-links"><a class="button light" [href]="email">{{ t.email }} <span class="arrow" aria-hidden="true"></span></a><a [href]="linkedin" target="_blank" rel="noopener noreferrer">LinkedIn <span class="arrow" aria-hidden="true"></span></a><a [href]="github" target="_blank" rel="noopener noreferrer">GitHub <span class="arrow" aria-hidden="true"></span></a></div>
       </div>
     </section>
   </main>
 
-  <footer class="shell footer"><span>© Hanbit Chang 2026</span><div><a routerLink="/impressum">{{ t.imprint }}</a><a routerLink="/policy">{{ t.privacy }}</a><a href="#top">{{ t.back }} ↑</a></div></footer>
+  <footer class="shell footer"><span>© Hanbit Chang 2026</span><div><a routerLink="/impressum">{{ t.imprint }}</a><a routerLink="/policy">{{ t.privacy }}</a><a href="#top">{{ t.back }}</a></div></footer>
 </div>

@@ -1,6 +1,7 @@
 import { CommonModule } from '@angular/common';
 import { Component, HostListener, OnInit } from '@angular/core';
 import { RouterLink } from '@angular/router';
+import { OrbitalSceneComponent } from '../../components/orbital-scene/orbital-scene.component';
 import { TranslateService } from '../../service/translate.service';
 
 type Language = 'de' | 'en';
@@ -10,7 +11,7 @@ const content = {
   de: {
     experience: 'Erfahrung', projects: 'Projekte', skills: 'Kenntnisse', contact: 'Kontakt', menu: 'Menü',
     location: 'Köln, Deutschland', role: 'Softwareentwickler',
-    heading: 'Software, die Systeme verbindet.',
+    heading: 'Software, die', headingAccent: 'Systeme verbindet.',
     intro: 'Ich entwickle moderne Webanwendungen, integriere ERP- und E-Commerce-Systeme und automatisiere betriebliche Prozesse.',
     projectButton: 'Projekte ansehen', contactButton: 'Kontakt aufnehmen', education: 'B. Sc. Informatik, RWTH Aachen',
     focus: 'Fullstack · Integration · Automation',
@@ -48,7 +49,7 @@ const content = {
   en: {
     experience: 'Experience', projects: 'Projects', skills: 'Skills', contact: 'Contact', menu: 'Menu',
     location: 'Cologne, Germany', role: 'Software Developer',
-    heading: 'Software that connects systems.',
+    heading: 'Software that', headingAccent: 'connects systems.',
     intro: 'I build modern web applications, integrate ERP and e-commerce systems, and automate business processes.',
     projectButton: 'Explore projects', contactButton: 'Get in touch', education: 'B.Sc. Computer Science, RWTH Aachen',
     focus: 'Full stack · Integration · Automation',
@@ -88,7 +89,7 @@ const content = {
 @Component({
   selector: 'app-main-page',
   standalone: true,
-  imports: [CommonModule, RouterLink],
+  imports: [CommonModule, RouterLink, OrbitalSceneComponent],
   templateUrl: './main-page.component.html',
   styleUrl: './main-page.component.scss'
 })
