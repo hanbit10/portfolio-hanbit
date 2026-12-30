@@ -25,11 +25,6 @@ h4 {
   width: 100%;
   min-height: 100vh;
   @include setFlex(row, center, flex-start);
-  background-image: url("./../../../assets/img/shapes/shape7.svg");
-  background-repeat: no-repeat;
-  background-size: 35%;
-  background-position-x: 120%;
-  background-position-y: 55%;
   margin-top: 15vh;
 }
 
