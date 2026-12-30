@@ -1,9 +1,11 @@
 <div class="portfolio-site" id="top">
   <a class="skip" href="#main">{{ t.skip }}</a>
   <header class="site-header">
+    <div class="reading-progress" aria-hidden="true"></div>
     <div class="shell nav-inner">
       <a class="wordmark" href="#top" aria-label="Hanbit Chang"><span class="monogram">HC<span>.</span></span><span class="wordmark-name">Hanbit Chang</span></a>
       <nav class="navigation" [class.open]="menuOpen" [attr.aria-label]="language === 'de' ? 'Hauptnavigation' : 'Main navigation'">
+        <a href="#journey" (click)="closeMenu()">{{ t.journey }}</a>
         <a href="#experience" (click)="closeMenu()">{{ t.experience }}</a>
         <a href="#projects" (click)="closeMenu()">{{ t.projects }}</a>
         <a href="#skills" (click)="closeMenu()">{{ t.skills }}</a>
@@ -24,16 +26,28 @@
       <div class="hero-copy">
         <p class="eyebrow"><span class="location-dot"></span>{{ t.location }} <span class="eyebrow-separator">/</span> {{ t.role }}</p>
         <h1 id="hero-heading"><span class="hero-title-main">{{ t.heading }}</span> <span class="hero-title-accent">{{ t.headingAccent }}</span></h1>
-        <p class="hero-description">{{ t.intro }}</p>
-        <div class="hero-actions">
-          <a class="button primary" href="#projects">{{ t.projectButton }} <span class="arrow down-right" aria-hidden="true"></span></a>
-          <a class="button secondary" href="#contact">{{ t.contactButton }} <span class="arrow" aria-hidden="true"></span></a>
+        <div class="hero-bottom">
+          <p class="hero-description">{{ t.intro }}</p>
+          <div class="hero-actions">
+            <a class="button primary" href="#journey">{{ t.journeyLink }} <span class="arrow down-right" aria-hidden="true"></span></a>
+            <a class="button secondary" href="#projects">{{ t.projectButton }} <span class="arrow" aria-hidden="true"></span></a>
+          </div>
         </div>
         <div class="hero-meta"><span>{{ t.education }}</span><span>{{ t.focus }}</span></div>
       </div>
-      <div class="hero-visual">
-        <div class="visual-grid" aria-hidden="true"></div>
-        <app-orbital-scene [language]="language"></app-orbital-scene>
+    </section>
+
+    <section class="section shell story-section" id="journey">
+      <div class="story-layout">
+        <div class="story-heading"><h2>{{ t.journey }}</h2><p class="story-intro">{{ t.journeyIntro }}</p></div>
+        <div class="story-path">
+          <article class="story-step" *ngFor="let step of t.milestones; let last = last" [class.current-step]="last">
+            <div class="story-dot" aria-hidden="true"></div>
+            <p class="eyebrow">{{ step.period }}</p>
+            <h3>{{ step.title }}</h3>
+            <p>{{ step.text }}</p>
+          </article>
+        </div>
       </div>
     </section>
 
@@ -43,8 +57,12 @@
         <div><p class="eyebrow">{{ t.current }} · Düsseldorf</p><h3>{{ t.company }}</h3><p class="role">{{ t.job }}</p></div>
         <p>{{ t.workIntro }}</p>
       </div>
+      <div class="case-narrative">
+        <div><h4>{{ t.caseProblem }}</h4><p>{{ t.caseProblemText }}</p></div>
+        <div><h4>{{ t.caseGoal }}</h4><p>{{ t.caseGoalText }}</p></div>
+      </div>
       <article class="case-study">
-        <div class="case-copy"><h3>{{ t.caseTitle }}</h3><p>{{ t.caseDescription }}</p><div class="tags"><span>Python</span><span>Odoo</span><span>REST / GraphQL</span><span>Shopify</span></div></div>
+        <div class="case-copy"><p class="eyebrow">{{ t.caseApproach }}</p><h3>{{ t.caseTitle }}</h3><p>{{ t.caseDescription }}</p><div class="tags"><span>Python</span><span>Odoo</span><span>REST / GraphQL</span><span>Shopify</span></div></div>
         <div class="architecture" [attr.aria-label]="t.caseLabel">
           <span class="arch-label">{{ t.caseLabel }}</span>
           <div class="flow">
@@ -59,9 +77,6 @@
       </article>
       <div class="work-grid">
         <article *ngFor="let item of t.workItems"><h4>{{ item.title }}</h4><p>{{ item.text }}</p></article>
-      </div>
-      <div class="timeline">
-        <article *ngFor="let item of t.past"><p class="period">{{ item.period }}</p><div><h4>{{ item.name }}</h4><p class="role">{{ item.role }}</p><p>{{ item.text }}</p></div></article>
       </div>
     </section>
 

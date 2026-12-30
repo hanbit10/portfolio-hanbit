@@ -1,7 +1,6 @@
 import { CommonModule } from '@angular/common';
 import { AfterViewInit, Component, ElementRef, HostListener, NgZone, OnDestroy, OnInit } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { OrbitalSceneComponent } from '../../components/orbital-scene/orbital-scene.component';
 import { TranslateService } from '../../service/translate.service';
 
 type Language = 'de' | 'en';
@@ -11,8 +10,15 @@ const content = {
   de: {
     experience: 'Erfahrung', projects: 'Projekte', skills: 'Kenntnisse', contact: 'Kontakt', menu: 'Menü',
     location: 'Köln, Deutschland', role: 'Softwareentwickler',
-    heading: 'Software, die', headingAccent: 'Systeme verbindet.',
-    intro: 'Ich entwickle moderne Webanwendungen, integriere ERP- und E-Commerce-Systeme und automatisiere betriebliche Prozesse.',
+    heading: 'Vom Code zur', headingAccent: 'echten Lösung.',
+    intro: 'Ich bin Hanbit Chang. Vom Informatikstudium bis zur Entwicklung betrieblicher Software hat mich eine Frage begleitet: Wie kann Technologie komplexe Abläufe einfacher machen?',
+    journey: 'Mein Weg', journeyIntro: 'Von der Theorie zur praktischen Softwareentwicklung.', journeyLink: 'Meine Geschichte entdecken',
+    milestones: [
+      {period:'2016 – 2023',title:'Informatik als Fundament', text:'An der RWTH Aachen vertiefte ich System Engineering und Softwareverifikation. Als studentische Hilfskraft am ITA arbeitete ich mit C und Arduino an einem textilen Touchpad-Prototyp.'},
+      {period:'2024',title:'Aus Ideen werden Webanwendungen', text:'In der Developer Akademie setzte ich interaktive Webanwendungen mit JavaScript, Angular und TypeScript um – vom Kanban-Board bis zum Echtzeit-Messenger.'},
+      {period:'2024 – 2026',title:'Prozesse einfacher machen', text:'Während meines Militärdienstes in Südkorea entwickelte ich eine Excel-basierte Makrolösung, um administrative Abläufe zu automatisieren.'},
+      {period:'Seit Nov. 2026',title:'Software im Unternehmensalltag', text:'Heute verbinde ich bei DAWAYO ERP, E-Commerce und mobile Anwendungen durch Schnittstellen, Automatisierung und Softwareentwicklung.'}
+    ], caseProblem:'Die Herausforderung', caseProblemText:'Produktdaten, Bestände und Preise sollen über ERP und Onlineshop hinweg konsistent bleiben. Wiederkehrende manuelle Prozesse erschweren die Arbeit.', caseApproach:'Mein Ansatz', caseGoal:'Das Ziel', caseGoalText:'Zuverlässige Datensynchronisation und weniger manuelle Arbeit durch integrierte Prozesse.',
     projectButton: 'Projekte ansehen', contactButton: 'Kontakt aufnehmen', education: 'B. Sc. Informatik, RWTH Aachen',
     focus: 'Fullstack · Integration · Automation',
     workTitle: 'Berufserfahrung', current: 'Seit Nov. 2026', company: 'Popeye GmbH (DAWAYO)', job: 'Online Team – Softwareentwicklung & E-Commerce',
@@ -23,10 +29,6 @@ const content = {
       {title: 'ERP-Entwicklung', text: 'Python-basierte Odoo-Module für Warenwirtschaft, Bestandsmanagement und haltbarkeitsabhängige Rabatte.'},
       {title: 'Schnittstellen & Automatisierung', text: 'REST- und GraphQL-Integrationen, Analyse von Dateninkonsistenzen und Automatisierung wiederkehrender Abläufe.'},
       {title: 'Web & Mobile', text: 'Shopify-Themes mit Liquid und JavaScript; Weiterentwicklung einer Android-Anwendung mit Vite und Capacitor, inklusive Builds und Funktionstests.'}
-    ],
-    past: [
-      {period: '12/2024 – 06/2026', name: 'Koreanische Streitkräfte', role: 'Militärdienst', text: 'Excel-basierte Automatisierung administrativer Prozesse.'},
-      {period: '2017 – 2019', name: 'ITA, RWTH Aachen University', role: 'Studentische Hilfskraft', text: 'Entwicklung und Erprobung eines textilen Touchpad-Prototyps mit C und Arduino.'},
     ],
     selected: 'Ausgewählte Projekte', projectIntro: 'Vom reaktiven Frontend bis zur vollständigen Webanwendung.',
     inProgress: 'In Entwicklung', details: 'Technische Details', demo: 'Live-Demo', code: 'GitHub',
@@ -49,8 +51,15 @@ const content = {
   en: {
     experience: 'Experience', projects: 'Projects', skills: 'Skills', contact: 'Contact', menu: 'Menu',
     location: 'Cologne, Germany', role: 'Software Developer',
-    heading: 'Software that', headingAccent: 'connects systems.',
-    intro: 'I build modern web applications, integrate ERP and e-commerce systems, and automate business processes.',
+    heading: 'From code to', headingAccent: 'real solutions.',
+    intro: 'I’m Hanbit Chang. From studying computer science to developing business software, one question has guided me: how can technology make complex processes simpler?',
+    journey: 'My journey', journeyIntro: 'From theory to hands-on software development.', journeyLink: 'Explore my story',
+    milestones: [
+      {period:'2016 – 2023',title:'Computer science as a foundation', text:'At RWTH Aachen I focused on systems engineering and software verification. As a student research assistant at ITA, I worked on a textile touchpad prototype using C and Arduino.'},
+      {period:'2024',title:'Turning ideas into web applications', text:'At Developer Akademie I built interactive web applications with JavaScript, Angular and TypeScript, from a Kanban board to a real-time messenger.'},
+      {period:'2024 – 2026',title:'Simplifying processes', text:'During my military service in South Korea, I developed an Excel-based macro solution to automate administrative workflows.'},
+      {period:'Since Nov. 2026',title:'Software in the real world', text:'Today at DAWAYO, I connect ERP, e-commerce and mobile applications through integrations, automation and software development.'}
+    ], caseProblem:'The challenge', caseProblemText:'Product data, inventory and pricing need to stay consistent across ERP and the online shop. Repetitive manual workflows make that harder.', caseApproach:'My approach', caseGoal:'The goal', caseGoalText:'Reliable data synchronization and less manual work through integrated processes.',
     projectButton: 'Explore projects', contactButton: 'Get in touch', education: 'B.Sc. Computer Science, RWTH Aachen',
     focus: 'Full stack · Integration · Automation',
     workTitle: 'Professional experience', current: 'Since Nov. 2026', company: 'Popeye GmbH (DAWAYO)', job: 'Online Team – Software Development & E-Commerce',
@@ -61,10 +70,6 @@ const content = {
       {title: 'ERP development', text: 'Python-based Odoo modules for inventory management, stock and expiry-related discounts.'},
       {title: 'APIs & automation', text: 'REST and GraphQL integrations, data inconsistency analysis and automation of recurring workflows.'},
       {title: 'Web & mobile', text: 'Shopify themes with Liquid and JavaScript; Android application development with Vite and Capacitor, including builds and functional tests.'}
-    ],
-    past: [
-      {period: '12/2024 – 06/2026', name: 'Republic of Korea Armed Forces', role: 'Military service', text: 'Excel-based automation of administrative workflows.'},
-      {period: '2017 – 2019', name: 'ITA, RWTH Aachen University', role: 'Student research assistant', text: 'Development and testing of a textile touchpad prototype using C and Arduino.'},
     ],
     selected: 'Selected projects', projectIntro: 'From reactive frontends to full-stack web applications.',
     inProgress: 'In development', details: 'Technical details', demo: 'Live demo', code: 'GitHub',
@@ -89,7 +94,7 @@ const content = {
 @Component({
   selector: 'app-main-page',
   standalone: true,
-  imports: [CommonModule, RouterLink, OrbitalSceneComponent],
+  imports: [CommonModule, RouterLink],
   templateUrl: './main-page.component.html',
   styleUrl: './main-page.component.scss'
 })
@@ -104,6 +109,8 @@ export class MainPageComponent implements OnInit, AfterViewInit, OnDestroy {
   private lightFrame = 0;
   private lit = new Set<HTMLElement>();
   private lightMedia?: MediaQueryList;
+  private storyObserver?: IntersectionObserver;
+  private scrollFrame = 0;
 
   constructor(private translations: TranslateService, private host: ElementRef<HTMLElement>, private zone: NgZone) {}
 
@@ -113,9 +120,30 @@ export class MainPageComponent implements OnInit, AfterViewInit, OnDestroy {
       this.host.nativeElement.addEventListener('pointermove', this.moveLight, {passive: true});
       this.host.nativeElement.addEventListener('pointerleave', this.clearLight);
       window.addEventListener('scroll', this.scheduleLight, {passive: true});
+      window.addEventListener('scroll', this.updateProgress, {passive: true});
+      window.addEventListener('resize', this.updateProgress, {passive: true});
+      this.updateProgress();
+      if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        this.storyObserver = new IntersectionObserver(entries => {
+          for (const entry of entries) if (entry.isIntersecting) {
+            entry.target.classList.add('story-entered');
+            this.storyObserver?.unobserve(entry.target);
+          }
+        }, {threshold: .15});
+        this.host.nativeElement.querySelectorAll('.story-step,.case-study,.project').forEach(el => this.storyObserver?.observe(el));
+      }
       this.lightMedia?.addEventListener('change', this.clearLight);
     });
   }
+
+  private updateProgress = (): void => {
+    if (this.scrollFrame) return;
+    this.scrollFrame = requestAnimationFrame(() => {
+      this.scrollFrame = 0;
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      this.host.nativeElement.style.setProperty('--reading-progress', String(max > 0 ? Math.max(0, Math.min(1, window.scrollY / max)) : 0));
+    });
+  };
 
   private moveLight = (event: PointerEvent): void => {
     if (!this.lightMedia?.matches || event.pointerType !== 'mouse') return;
@@ -131,7 +159,7 @@ export class MainPageComponent implements OnInit, AfterViewInit, OnDestroy {
       const {x, y} = this.pointer;
       const next = new Set<HTMLElement>();
       const targets = this.host.nativeElement.querySelectorAll<HTMLElement>(
-        '.hero-title-main,.hero-title-accent,h2,h3,h4,.hero-description,.work-grid p,.timeline p,.project-body p,.education p,.contact-inner p,.navigation a,.wordmark-name'
+        '.hero-title-main,.hero-title-accent,h2,h3,h4,.hero-description,.work-grid p,.story-step p,.story-intro,.case-narrative p,.project-body p,.education p,.contact-inner p,.navigation a,.wordmark-name'
       );
       // Read all geometry before writing styles to avoid repeated layout recalculation.
       const nearby = Array.from(targets).map(el => {
@@ -167,6 +195,10 @@ export class MainPageComponent implements OnInit, AfterViewInit, OnDestroy {
 
   ngOnDestroy(): void {
     this.clearLight();
+    this.storyObserver?.disconnect();
+    if (this.scrollFrame) cancelAnimationFrame(this.scrollFrame);
+    window.removeEventListener('scroll', this.updateProgress);
+    window.removeEventListener('resize', this.updateProgress);
     this.host.nativeElement.removeEventListener('pointermove', this.moveLight);
     this.host.nativeElement.removeEventListener('pointerleave', this.clearLight);
     window.removeEventListener('scroll', this.scheduleLight);
