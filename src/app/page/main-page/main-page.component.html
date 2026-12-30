@@ -62,19 +62,48 @@
         <div><h4>{{ t.caseProblem }}</h4><p>{{ t.caseProblemText }}</p></div>
         <div><h4>{{ t.caseGoal }}</h4><p>{{ t.caseGoalText }}</p></div>
       </div>
-      <article class="case-study" id="dawayo-case">
-        <div class="case-copy"><p class="eyebrow">{{ t.caseApproach }}</p><h3>{{ t.caseTitle }}</h3><p>{{ t.caseDescription }}</p><div class="tags"><span>Python</span><span>Odoo</span><span>REST / GraphQL</span><span>Shopify</span></div></div>
-        <div class="architecture" [attr.aria-label]="t.caseLabel">
-          <span class="arch-label">{{ t.caseLabel }}</span>
-          <div class="flow">
-            <div class="node"><span class="node-mark odoo">O</span><strong>Odoo ERP</strong></div>
-            <div class="flow-link"><span>{{ t.sync }}</span><b class="sync-arrow" aria-hidden="true"></b></div>
-            <div class="node"><span class="node-mark shopify">S</span><strong>Shopify</strong></div>
-          </div>
-          <div class="flow-data">{{ t.data }}</div>
-          <div class="flow-down" aria-hidden="true"></div>
-          <div class="automation-node"><span class="terminal-mark" aria-hidden="true"> &gt;_ </span> <strong>Python</strong> <span>{{ t.automation }}</span></div>
+      <article class="case-study" id="dawayo-case" aria-labelledby="case-heading">
+        <div class="case-copy">
+          <p class="eyebrow">{{ t.caseApproach }}</p>
+          <h3 id="case-heading">{{ caseInfo.title }}</h3>
+          <p>{{ caseInfo.summary }}</p>
+          <div class="tags"><span>Odoo ERP</span><span>Python</span><span>REST / GraphQL</span><span>Shopify</span></div>
         </div>
+        <div class="architecture" role="group" [attr.aria-label]="caseInfo.diagram">
+          <p class="arch-label">{{ caseInfo.diagram }}</p>
+          <div class="flow">
+            <div class="node"><strong>Odoo ERP</strong><small>{{ caseInfo.source }}</small><div class="node-rule"><b>Python</b><span>{{ caseInfo.rules }}</span></div></div>
+            <div class="flow-link" aria-hidden="true">→</div>
+            <div class="node api-node"><strong>{{ caseInfo.api }}</strong><small>{{ caseInfo.apiText }}</small></div>
+            <div class="flow-link" aria-hidden="true">→</div>
+            <div class="node"><strong>Shopify</strong><small>{{ caseInfo.destination }}</small></div>
+          </div>
+          <div class="reconcile"><b>{{ caseInfo.verification }}</b><span>{{ caseInfo.verificationText }}</span></div>
+        </div>
+        <div class="scenario">
+          <div class="scenario-head">
+            <h4>{{ caseInfo.example }}</h4>
+            <div class="scenario-switch" role="group" [attr.aria-label]="caseInfo.example">
+              <button type="button" [attr.aria-pressed]="scenario === 'price'" (click)="scenario = 'price'">{{ caseInfo.price }}</button>
+              <button type="button" [attr.aria-pressed]="scenario === 'discount'" (click)="scenario = 'discount'">{{ caseInfo.discount }}</button>
+            </div>
+          </div>
+          <div class="scenario-content" aria-live="polite">
+            <ol class="automation-steps">
+              <li *ngFor="let step of activeScenario.steps; let i = index"><span class="step-index">{{ i + 1 }}</span><div><h5>{{ step.title }}</h5><p>{{ step.text }}</p></div></li>
+            </ol>
+            <div class="price-example">
+              <div><small>{{ caseInfo.previous }}</small><strong>{{ activeScenario.before }}</strong></div><span class="price-arrow" aria-hidden="true">→</span>
+              <div><small>{{ caseInfo.next }}</small><strong class="new-price">{{ activeScenario.after }}</strong></div>
+              <p>{{ caseInfo.sample }}</p>
+            </div>
+          </div>
+        </div>
+        <div class="case-outcome">
+          <div><h4>{{ caseInfo.contribution }}</h4><p>{{ caseInfo.contributionText }}</p></div>
+          <div><h4>{{ caseInfo.impact }}</h4><p>{{ caseInfo.impactText }}</p></div>
+        </div>
+        <p class="case-disclosure">{{ caseInfo.disclosure }}</p>
       </article>
       <div class="work-grid">
         <article *ngFor="let item of t.workItems"><h4>{{ item.title }}</h4><p>{{ item.text }}</p></article>

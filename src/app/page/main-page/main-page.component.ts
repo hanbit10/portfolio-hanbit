@@ -136,6 +136,110 @@ const content = {
   }
 };
 
+type ScenarioKey = 'price' | 'discount';
+
+const integrationDetails = {
+  de: {
+    title: 'Odoo × Shopify: Preis- und Rabatt-Automatisierung',
+    summary: 'Ich entwickle und erweitere Python-Module in Odoo, damit Preisänderungen und haltbarkeitsabhängige Rabatte über API-Schnittstellen im Shop abgebildet werden können.',
+    diagram: 'Vereinfachte Architektur · Preis- und Bestandsdaten',
+    source: 'Produkt-, Preis- und Bestandsdaten',
+    rules: 'Preis- und MHD-Rabattlogik in Python',
+    api: 'REST / GraphQL',
+    apiText: 'Daten übertragen und abgleichen',
+    destination: 'Aktuelle Produkt- und Preisangaben',
+    example: 'So läuft die Automatisierung ab',
+    price: 'Preisänderung', discount: 'MHD-Rabatt',
+    sample: 'Illustratives Beispiel mit fiktiven Preisen; keine produktiven Unternehmensdaten.',
+    previous: 'Vorher', next: 'Nachher', verification: 'Abgleich und Fehleranalyse',
+    verificationText: 'Übertragene Werte prüfen, Abweichungen analysieren und Korrekturen in einer Staging-Umgebung testen.',
+    contribution: 'Mein Beitrag', impact: 'Geschäftlicher Nutzen',
+    contributionText: 'Odoo-Modulentwicklung, API-Integration, Fehleranalyse und Funktionstests in Git-, Docker- und Odoo.sh-Staging-Umgebungen.',
+    impactText: 'Automatisierte Preis- und Rabattprozesse, weniger manuelle Nachpflege und konsistentere Produktdaten zwischen ERP und Onlineshop.',
+    disclosure: 'Abstrahierte Darstellung des Projekts. Interner Quellcode, Endpunkte, Zugangsdaten und Unternehmenskennzahlen werden nicht veröffentlicht.',
+    scenarios: {
+      price: {before:'12,00 €',after:'10,00 €', steps:[
+        {title:'Preis ändern',text:'Ein Produktpreis wird in Odoo angepasst.'},
+        {title:'Daten aufbereiten',text:'Die Integrationslogik bereitet die relevanten Preis- und Produktdaten auf.'},
+        {title:'Shop aktualisieren',text:'Die Änderung wird über die Schnittstelle an Shopify übertragen.'},
+        {title:'Wert abgleichen',text:'Der Zielwert wird geprüft; Abweichungen werden untersucht.'}
+      ]},
+      discount:{before:'10,00 €',after:'8,00 €',steps:[
+        {title:'Haltbarkeit berücksichtigen',text:'Das Produkt wird anhand seiner Haltbarkeitsinformationen bewertet.'},
+        {title:'Rabatt berechnen',text:'Die Python-Logik berücksichtigt die hinterlegten Rabattregeln.'},
+        {title:'Rabatt übertragen',text:'Der berechnete Preis wird über die Schnittstelle im Shop abgebildet.'},
+        {title:'Ergebnis prüfen',text:'Preis- und Bestandsdaten werden auf Konsistenz geprüft.'}
+      ]}
+    }
+  },
+  en: {
+    title: 'Odoo × Shopify: price and discount automation',
+    summary: 'I develop and extend Python modules in Odoo so price changes and expiry-related discounts can be reflected in the online store through API integrations.',
+    diagram: 'Simplified architecture · pricing and inventory data',
+    source: 'Product, pricing and inventory data',
+    rules: 'Python price and expiry-discount logic',
+    api: 'REST / GraphQL',
+    apiText: 'Transfer and reconcile data',
+    destination: 'Up-to-date product and price information',
+    example: 'How the automation works',
+    price: 'Price change', discount: 'Expiry discount',
+    sample: 'Illustrative example with fictional prices; no production business data.',
+    previous: 'Before', next: 'After', verification: 'Reconciliation and error analysis',
+    verificationText: 'Check transferred values, analyse discrepancies and test corrections in a staging environment.',
+    contribution: 'My contribution', impact: 'Business value',
+    contributionText: 'Odoo module development, API integration, error analysis and functional testing using Git, Docker and Odoo.sh staging environments.',
+    impactText: 'Automated pricing and discount processes, less manual maintenance and more consistent product data across ERP and the online store.',
+    disclosure: 'Abstracted project representation. Internal source code, endpoints, credentials and company metrics are not published.',
+    scenarios: {
+      price:{before:'€12.00',after:'€10.00',steps:[
+        {title:'Change a price',text:'A product price is updated in Odoo.'},
+        {title:'Prepare data',text:'Integration logic prepares the relevant price and product data.'},
+        {title:'Update the store',text:'The change is transferred to Shopify through the API.'},
+        {title:'Reconcile values',text:'The target value is checked and discrepancies are investigated.'}
+      ]},
+      discount:{before:'€10.00',after:'€8.00',steps:[
+        {title:'Consider shelf life',text:'The product is evaluated using its shelf-life information.'},
+        {title:'Calculate discount',text:'Python logic applies the configured discount rules.'},
+        {title:'Transfer discount',text:'The calculated price is reflected in the shop through the API.'},
+        {title:'Validate the result',text:'Price and inventory data are checked for consistency.'}
+      ]}
+    }
+  },
+  ko: {
+    title: 'Odoo × Shopify: 가격 및 할인 자동화',
+    summary: 'Odoo의 Python 모듈을 개발하고 개선하여 가격 변경과 소비기한 기반 할인이 API 연동을 통해 온라인 쇼핑몰에 반영되도록 합니다.',
+    diagram: '시스템 구조 요약 · 가격 및 재고 데이터',
+    source: '상품, 가격 및 재고 데이터',
+    rules: 'Python 가격 및 소비기한 할인 로직',
+    api: 'REST / GraphQL',
+    apiText: '데이터 전송 및 대조',
+    destination: '최신 상품 및 가격 정보',
+    example: '자동화 프로세스',
+    price: '가격 변경', discount: '소비기한 할인',
+    sample: '이해를 돕기 위한 가상의 가격 예시이며, 실제 회사 데이터가 아닙니다.',
+    previous: '변경 전', next: '변경 후', verification: '데이터 대조 및 오류 분석',
+    verificationText: '전송된 값을 확인하고 불일치를 분석하며 스테이징 환경에서 수정 사항을 테스트합니다.',
+    contribution: '나의 기여', impact: '비즈니스 가치',
+    contributionText: 'Odoo 모듈 개발, API 연동, 오류 분석 및 Git, Docker, Odoo.sh 스테이징 환경을 활용한 기능 테스트.',
+    impactText: '가격 및 할인 과정의 자동화, 반복적인 수동 작업 감소, ERP와 온라인 쇼핑몰 간 상품 데이터 일관성 개선.',
+    disclosure: '프로젝트를 추상화한 구조입니다. 내부 소스 코드, API 엔드포인트, 인증 정보 및 회사 지표는 공개하지 않습니다.',
+    scenarios: {
+      price:{before:'€12.00',after:'€10.00',steps:[
+        {title:'가격 변경',text:'Odoo에서 상품의 가격을 변경합니다.'},
+        {title:'데이터 처리',text:'연동 로직에서 필요한 가격과 상품 데이터를 준비합니다.'},
+        {title:'쇼핑몰 갱신',text:'API를 통해 Shopify에 변경 사항을 전달합니다.'},
+        {title:'값 대조',text:'반영된 값을 확인하고 불일치가 있으면 분석합니다.'}
+      ]},
+      discount:{before:'€10.00',after:'€8.00',steps:[
+        {title:'소비기한 확인',text:'상품의 소비기한 정보를 기반으로 대상을 판단합니다.'},
+        {title:'할인 계산',text:'Python 로직에서 설정된 할인 규칙을 적용합니다.'},
+        {title:'할인 반영',text:'계산된 가격을 API를 통해 쇼핑몰에 반영합니다.'},
+        {title:'결과 검증',text:'가격 및 재고 데이터의 일관성을 확인합니다.'}
+      ]}
+    }
+  }
+};
+
 @Component({
   selector: 'app-main-page',
   standalone: true,
@@ -146,6 +250,9 @@ const content = {
 export class MainPageComponent implements OnInit, AfterViewInit, OnDestroy {
   language: Language = 'de';
   menuOpen = false;
+  scenario: ScenarioKey = 'price';
+  get caseInfo() { return integrationDetails[this.language]; }
+  get activeScenario() { return this.caseInfo.scenarios[this.scenario]; }
   readonly email = 'mailto:chanbit10@gmail.com';
   readonly github = 'https://github.com/hanbit10';
   readonly linkedin = 'https://www.linkedin.com/in/hanbit-chang/';
